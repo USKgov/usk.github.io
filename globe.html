@@ -5,9 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>United States of Kadria | Interactive Map</title>
     <style>
+        /* فونت متن‌ها (Medium) */
+@font-face {
+  font-family: 'RoshanAL';
+  src: url('fonts/RoshanAL-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* فونت تیترها (Bold) */
+@font-face {
+  font-family: 'RoshanAL';
+  src: url('fonts/RoshanAL-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Tahoma', sans-serif;
+  font-family: 'RoshanAL', Tahoma, sans-serif;
+  direction: rtl;
+  font-weight: 500;  /* وزن Medium برای متن */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'RoshanAL', sans-serif;
+  font-weight: 700;  /* وزن Bold برای تیتر */
+}
             background: #d6ecf5;
             overflow: hidden;
             touch-action: none;
