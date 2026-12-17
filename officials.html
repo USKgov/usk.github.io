@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ایالات متحده کادریا | مقامات</title>
+
+    <style>
+        /* فونت متن‌ها (Medium) */
+        @font-face {
+            font-family: 'RoshanAL';
+            src: url('fonts/RoshanAL-Medium.ttf') format('truetype');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* فونت تیترها (Bold) */
+        @font-face {
+            font-family: 'RoshanAL';
+            src: url('fonts/RoshanAL-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'RoshanAL', Tahoma, sans-serif;
+            direction: rtl;
+            font-weight: 500;
+            background: #fcf9f2;
+            color: #1e1e1e;
+            line-height: 1.9;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'RoshanAL', sans-serif;
+            font-weight: 700;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f5f0e6; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b8962e; }
+
+        .container { width: 92%; max-width: 1200px; margin: auto; padding: 15px 0; }
+
+        /* ====== هدر ====== */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 3px solid #d4af37;
+            padding: 10px 0;
+            box-shadow: 0 4px 30px rgba(212, 175, 55, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo img { height: 55px; width: auto; display: block; }
+
+        .logo h1 {
+            font-size: 30px;
+            font-weight: 900;
+            color: #1e1e1e;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .logo h1 span { color: #d4af37; }
+
+        .logo .english-name {
+            font-family: 'Times New Roman', Georgia, serif;
+            font-size: 14px;
+            color: #888;
+            letter-spacing: 1px;
+            font-weight: normal;
+            margin-top: 2px;
+        }
+
+        nav { margin-top: 8px; }
+
+        nav a {
+            color: #1e1e1e;
+            text-decoration: none;
+            margin: 0 14px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: 0.3s ease;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: 0.3s ease;
+        }
+
+        nav a:hover { color: #d4af37; }
+        nav a:hover::after { width: 100%; }
+        nav a.active { color: #d4af37; }
+        nav a.active::after { width: 100%; }
+
+        /* ====== عنوان صفحه ====== */
+        .page-title {
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+
+        .page-title h2 {
+            font-size: 34px;
+            font-weight: 900;
+            color: #1e1e1e;
+            border-right: 7px solid #d4af37;
+            padding-right: 20px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #555;
+            font-size: 17px;
+            font-weight: 300;
+        }
+
+        /* ====== لیست کارت‌ها ====== */
+        .officials-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            max-width: 750px;
+            margin: 0 auto 50px;
+        }
+
+        .official-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            border-top: 6px solid #d4af37;
+            text-align: center;
+            width: 100%;
+            transition: 0.4s ease;
+            animation: fadeInUp 0.7s ease forwards;
+            opacity: 0;
+        }
+
+        .official-card:nth-child(1) { animation-delay: 0.05s; }
+        .official-card:nth-child(2) { animation-delay: 0.12s; }
+        .official-card:nth-child(3) { animation-delay: 0.19s; }
+        .official-card:nth-child(4) { animation-delay: 0.26s; }
+        .official-card:nth-child(5) { animation-delay: 0.33s; }
+        .official-card:nth-child(6) { animation-delay: 0.40s; }
+
+        .official-card:hover {
+            transform: translateY(-10px) scale(1.01);
+            box-shadow: 0 16px 48px rgba(212, 175, 55, 0.12);
+        }
+
+        .official-card img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            transition: 0.5s ease;
+            border-radius: 14px;
+        }
+
+        .official-card:hover img { transform: scale(1.02); }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ====== فوتر ====== */
+        footer {
+            background: #ffffff;
+            border-top: 4px solid #d4af37;
+            text-align: center;
+            padding: 28px 0 18px;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #1e1e1e;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        footer a:hover { color: #d4af37; }
+
+        footer .copy { margin-top: 12px; color: #777; font-size: 14px; font-weight: 300; }
+
+        @media (max-width: 750px) {
+            header .container { flex-direction: column; text-align: center; }
+            nav { margin-top: 12px; }
+            nav a { margin: 0 8px; font-size: 14px; }
+            .page-title h2 { font-size: 26px; }
+            .officials-list { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo">
+            <img src="https://cdn.imgurl.ir/uploads/i40270_Picsart_25-05-30_16-57-45-704.png" alt="لوگوی کادریا" />
+            <h1>ایالات متحده <span>کادریا</span></h1>
+            <div class="english-name">United States of Kadria</div>
+        </div>
+        <nav>
+            <a href="index.html">خانه</a>
+            <a href="index.html#about">درباره</a>
+            <a href="index.html#wars">جنگ‌ها</a>
+            <a href="index.html#alliances">اتحادها</a>
+            <a href="officials.html" class="active">مقامات</a>
+            <a href="index.html#contact">تماس</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="page-title">
+        <h2>مقامات</h2>
+        <p>چهره‌های شاخص ایالات متحده کادریا</p>
+    </div>
+
+    <div class="officials-list">
+
+        <!-- کارت ۱ -->
+        <div class="official-card">
+            <img src="https://cdn.imgurl.ir/uploads/m68186_.png" alt="مقام ۱" />
+        </div>
+
+        <!-- کارت ۲ -->
+        <div class="official-card">
+            <img src="https://cdn.imgurl.ir/uploads/w178479_.png" alt="مقام ۲" />
+        </div>
+
+        <!-- کارت ۳ -->
+        <div class="official-card">
+            <img src="https://cdn.imgurl.ir/uploads/a72213_.png" alt="مقام ۳" />
+        </div>
+
+        <!-- کارت ۴ -->
+        <div class="official-card">
+            <img src="https://cdn.imgurl.ir/uploads/q90037_.png" alt="مقام ۴" />
+        </div>
+
+        <!-- کارت ۵ -->
+        <div class="official-card">
+            <img src="https://cdn.imgurl.ir/uploads/r871242_.png" alt="مقام ۵" />
+        </div>
+
+        <!-- کارت ۶ -->
+        <div class="official-card">
+            <img src="https://cdn.imgurl.ir/uploads/b183317_.png" alt="مقام ۶" />
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    <div class="container">
+        <div>
+            <a href="index.html">خانه</a>
+            <a href="index.html#about">درباره</a>
+            <a href="index.html#contact">تماس</a>
+        </div>
+        <div class="copy">
+            © ۲۰۲۶ ایالات متحده کادریا - تمامی حقوق محفوظ است.
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
